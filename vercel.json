@@ -1,0 +1,16 @@
+{
+    "rewrites": [
+        {
+            "source": "/lugar/:path*",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/acerca",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/login",
+            "destination": "/index.html"
+        }
+    ]
+}
