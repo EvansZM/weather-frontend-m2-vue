@@ -1,3 +1,6 @@
+// Importa el listado de ciudades autorizadas.
+import { lugares } from "../src/data/lugares.js";
+
 // URL base de OpenWeatherMap.
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
@@ -69,6 +72,19 @@ export default {
             );
         }
 
+        // Comprueba que las coordenadas pertenezcan a una ciudad autorizada.
+        const ciudadPermitida = lugares.some(
+            lugar => lugar.lat === latitud && lugar.lon === longitud
+        );
+
+        // Rechaza la consulta si la ciudad no pertenece al listado.
+        if (!ciudadPermitida) {
+            return Response.json(
+                { error: "Ciudad no autorizada" },
+                { status: 400 }
+            );
+        }
+
         try {
             // Construye la URL de OpenWeatherMap.
             const url = new URL(`${BASE_URL}/${tipo}`);
@@ -96,8 +112,21 @@ export default {
             // Convierte la respuesta a JSON.
             const datos = await respuesta.json();
 
-            // Devuelve únicamente los datos meteorológicos.
-            return Response.json(datos);
+            // Define la duración de la caché en segundos.
+            // Clima actual: 5 minutos.
+            // Pronóstico: 15 minutos.
+            const tiempoCache = tipo === "weather" ? 300 : 900;
+
+            // Devuelve los datos meteorológicos y configura la caché.
+            return Response.json(datos, {
+                headers: {
+                    // El navegador debe comprobar la vigencia de los datos.
+                    "Cache-Control": "public, max-age=0",
+
+                    // Permite que la CDN de Vercel reutilice la respuesta.
+                    "Vercel-CDN-Cache-Control": `public, s-maxage=${tiempoCache}`
+                }
+            });
 
         } catch (error) {
             // Registra solamente el tipo de error, sin exponer la clave.
