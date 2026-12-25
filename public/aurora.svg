@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+
+  <!-- Fondo azul con bordes redondeados -->
+  <rect width="64" height="64" rx="14" fill="#2563EB"></rect>
+
+  <!-- Rayos del sol -->
+  <g stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round">
+    <path d="M25 8V12 M25 38V42 M8 25H12 M38 25H42
+             M13 13L16 16 M34 34L37 37
+             M13 37L16 34 M34 16L37 13"></path>
+  </g>
+
+  <!-- Sol -->
+  <circle cx="25" cy="25" r="11" fill="#FCD34D"></circle>
+
+  <!-- Nube blanca -->
+  <path d="M25 49a10 10 0 0 1-1-20
+           14 14 0 0 1 26 2
+           9 9 0 0 1-2 18Z" fill="#FFFFFF"></path>
+
+</svg>
